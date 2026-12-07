@@ -20,7 +20,7 @@
   </header>
 
   <main>
-    <section class="filter" aria-label="Filtrer dikt">
+    <section class="filter" aria-label="Filtrer dikt" hidden>
       <div class="filter-gruppe">
         <span class="filter-etikett" id="kategori-etikett">Kategori</span>
         <div class="chips" id="kategorier" role="group" aria-labelledby="kategori-etikett"></div>
@@ -35,11 +35,45 @@
 
     <p class="antall" id="antall" aria-live="polite"></p>
 
-    <ul class="diktliste" id="diktliste"></ul>
-
-    <noscript>
-      <p class="tom">Startsida treng JavaScript for å vise dikta.</p>
-    </noscript>
+    <ul class="diktliste" id="diktliste">
+      <!-- bygg:dikt -->
+      <li class="dikt" data-kategoriar="griseri humor" data-forfattar="Arne Hjeltnes">
+        <a href="dikt/da-eg-var-liten/">
+          <h2 class="dikt-tittel">Då eg var liten</h2>
+          <p class="dikt-forfatter">Arne Hjeltnes</p>
+          <div class="tagger"><span class="tag" data-kategori="griseri">griseri</span><span class="tag" data-kategori="humor">humor</span></div>
+        </a>
+      </li>
+      <li class="dikt" data-kategoriar="humor livsvisdom" data-forfattar="Arne Hjeltnes">
+        <a href="dikt/me-er-ikkje-like/">
+          <h2 class="dikt-tittel">Me er ikkje like</h2>
+          <p class="dikt-forfatter">Arne Hjeltnes</p>
+          <div class="tagger"><span class="tag" data-kategori="humor">humor</span><span class="tag" data-kategori="livsvisdom">livsvisdom</span></div>
+        </a>
+      </li>
+      <li class="dikt" data-kategoriar="humor livsvisdom" data-forfattar="Anonym">
+        <a href="dikt/moderne-vossastubb/">
+          <h2 class="dikt-tittel">Moderne vossastubb</h2>
+          <p class="dikt-forfatter">Anonym</p>
+          <div class="tagger"><span class="tag" data-kategori="humor">humor</span><span class="tag" data-kategori="livsvisdom">livsvisdom</span></div>
+        </a>
+      </li>
+      <li class="dikt" data-kategoriar="griseri humor" data-forfattar="Jon Hjørnevik">
+        <a href="dikt/naken-kaptein/">
+          <h2 class="dikt-tittel">Naken kaptein</h2>
+          <p class="dikt-forfatter">Jon Hjørnevik</p>
+          <div class="tagger"><span class="tag" data-kategori="griseri">griseri</span><span class="tag" data-kategori="humor">humor</span></div>
+        </a>
+      </li>
+      <li class="dikt" data-kategoriar="humor griseri" data-forfattar="Jon Hjørnevik">
+        <a href="dikt/sverre-med-fingen/">
+          <h2 class="dikt-tittel">Sverre med fingen</h2>
+          <p class="dikt-forfatter">Jon Hjørnevik</p>
+          <div class="tagger"><span class="tag" data-kategori="humor">humor</span><span class="tag" data-kategori="griseri">griseri</span></div>
+        </a>
+      </li>
+      <!-- /bygg:dikt -->
+    </ul>
   </main>
 
   <footer class="bunn">

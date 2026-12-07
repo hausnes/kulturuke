@@ -1,29 +1,31 @@
+// Dikta ligg alt i HTML-en (sjå bygg.mjs). Skriptet legg berre til filtrering.
+
 const liste = document.getElementById("diktliste");
+const filter = document.querySelector(".filter");
 const kategoriChips = document.getElementById("kategorier");
 const forfatterValg = document.getElementById("forfatter");
 const antallTekst = document.getElementById("antall");
 
 const sorter = (a, b) => a.localeCompare(b, "nb");
 
-let alleDikt = [];
+const alleDikt = [...liste.querySelectorAll("li.dikt")].map((li) => ({
+  li,
+  kategorier: li.dataset.kategoriar.split(" ").filter(Boolean),
+  forfatter: li.dataset.forfattar,
+}));
+
+const tomMelding = document.createElement("li");
+tomMelding.className = "tom";
+tomMelding.textContent = "Ingen dikt passar filteret.";
+
 let valgtKategori = "";
 let valgtForfatter = "";
 
-async function start() {
-  try {
-    const svar = await fetch("dikt.json");
-    if (!svar.ok) throw new Error(svar.status);
-    alleDikt = await svar.json();
-  } catch (feil) {
-    console.error("Klarte ikkje å laste dikt.json:", feil);
-    liste.innerHTML = '<li class="tom">Fann ingen dikt å vise akkurat no.</li>';
-    return;
-  }
-
-  alleDikt.sort((a, b) => sorter(a.tittel, b.tittel));
+function start() {
   lesFraUrl();
   lagKategoriChips();
   lagForfatterValg();
+  filter.hidden = false;
   visDikt();
 }
 
@@ -71,6 +73,7 @@ function lagForfatterValg() {
     forfatterValg.append(new Option(forfatter, forfatter));
   }
   forfatterValg.value = forfattere.includes(valgtForfatter) ? valgtForfatter : "";
+  valgtForfatter = forfatterValg.value;
 
   forfatterValg.addEventListener("change", () => {
     valgtForfatter = forfatterValg.value;
@@ -84,52 +87,20 @@ function oppdater() {
 }
 
 function visDikt() {
-  const treff = alleDikt.filter(
-    (d) =>
+  let treff = 0;
+  for (const d of alleDikt) {
+    const synleg =
       (!valgtKategori || d.kategorier.includes(valgtKategori)) &&
-      (!valgtForfatter || d.forfatter === valgtForfatter)
-  );
-
-  liste.replaceChildren(...treff.map(lagKort));
-
-  if (treff.length === 0) {
-    liste.innerHTML = '<li class="tom">Ingen dikt passar filteret.</li>';
+      (!valgtForfatter || d.forfatter === valgtForfatter);
+    d.li.hidden = !synleg;
+    if (synleg) treff++;
   }
+
+  if (treff === 0) liste.append(tomMelding);
+  else tomMelding.remove();
 
   antallTekst.textContent =
-    treff.length === alleDikt.length
-      ? `${alleDikt.length} dikt`
-      : `Viser ${treff.length} av ${alleDikt.length} dikt`;
-}
-
-function lagKort(dikt) {
-  const li = document.createElement("li");
-  li.className = "dikt";
-
-  const lenke = document.createElement("a");
-  lenke.href = `dikt/${dikt.mappe}/`;
-
-  const tittel = document.createElement("h2");
-  tittel.className = "dikt-tittel";
-  tittel.textContent = dikt.tittel;
-
-  const forfatter = document.createElement("p");
-  forfatter.className = "dikt-forfatter";
-  forfatter.textContent = dikt.forfatter;
-
-  const tagger = document.createElement("div");
-  tagger.className = "tagger";
-  for (const kategori of dikt.kategorier) {
-    const tag = document.createElement("span");
-    tag.className = "tag";
-    tag.dataset.kategori = kategori;
-    tag.textContent = kategori;
-    tagger.append(tag);
-  }
-
-  lenke.append(tittel, forfatter, tagger);
-  li.append(lenke);
-  return li;
+    treff === alleDikt.length ? `${alleDikt.length} dikt` : `Viser ${treff} av ${alleDikt.length} dikt`;
 }
 
 start();

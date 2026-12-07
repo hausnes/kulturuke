@@ -1,0 +1,11 @@
+{
+  "name": "kulturuke",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bygg": "node bygg.mjs"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.15"
+  }
+}

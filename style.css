@@ -85,6 +85,11 @@ h1 {
 
 /* ---------- Filter ---------- */
 
+/* Filteret er gøymt til script.js har fylt det, og filtrerte dikt blir gøymde med hidden */
+[hidden] {
+  display: none !important;
+}
+
 .filter {
   display: flex;
   flex-wrap: wrap;
